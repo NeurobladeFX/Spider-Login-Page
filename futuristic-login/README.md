@@ -1,5 +1,7 @@
 Spider-Man 3D Animated Login Page
 
+<img width="1365" height="490" alt="Capture" src="https://github.com/user-attachments/assets/646c1343-0323-404a-a69c-f502caf437c4" />
+
 This project is a custom 3D animated Spider-Man login page built with HTML, CSS, JavaScript, and Anime.js.
 It includes:
 
