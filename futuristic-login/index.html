@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Man Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Roboto+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.3.0/model-viewer.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        spiderRed: '#E62429',
+                        spiderBlue: '#2B558C',
+                        spiderDark: '#151515',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Roboto Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'hero': '0 20px 50px -12px rgba(0, 0, 0, 0.5)',
+                        'glow': '0 0 20px rgba(255, 255, 255, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body
+    class="bg-spiderRed text-white overflow-hidden h-screen w-screen flex items-center justify-center perspective-[1200px]">
+
+    <!-- Background Environment -->
+    <div id="world-3d"
+        class="absolute inset-0 z-0 pointer-events-none overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.4)_100%)]"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="relative z-10 w-full max-w-7xl flex items-center justify-between px-8 lg:px-16">
+
+        <!-- Left Side: Login Card -->
+        <div class="w-full lg:w-1/2 flex justify-center lg:justify-start">
+            <div id="login-card"
+                class="suit-texture relative w-full max-w-sm bg-white rounded-3xl shadow-hero p-10 transform translate-y-20 opacity-0 preserve-3d">
+                <!-- Header -->
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-extrabold text-spiderDark tracking-tight">WELCOME BACK</h1>
+                    <p class="text-gray-400 text-sm mt-2 font-medium">Please enter your credentials</p>
+                </div>
+                <!-- Form -->
+                <form class="space-y-6">
+                    <!-- Email -->
+                    <div class="relative group">
+                        <input type="email" required
+                            class="w-full bg-gray-50 border-2 border-gray-100 rounded-xl px-4 py-3 text-spiderDark placeholder-gray-400 focus:outline-none focus:border-spiderRed focus:ring-4 focus:ring-spiderRed/10 transition-all duration-300 font-medium"
+                            placeholder="Email Address">
+                    </div>
+                    <!-- Password Field -->
+                    <div class="relative group">
+                        <input type="password" id="password-input" required
+                            class="w-full bg-gray-50 border-2 border-gray-100 rounded-xl px-4 py-3 text-transparent caret-spiderRed focus:outline-none focus:border-spiderRed focus:ring-4 focus:ring-spiderRed/10 transition-all duration-300 font-mono tracking-[0.5em] z-20 relative selection:bg-transparent"
+                            placeholder="Password">
+                        <div id="spider-overlay"
+                            class="absolute inset-0 px-4 py-3 pointer-events-none z-10 flex items-center overflow-visible">
+                        </div>
+                        <button type="button" id="toggle-password"
+                            class="absolute right-4 top-3.5 text-gray-400 hover:text-spiderRed transition-colors focus:outline-none z-30">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </button>
+                    </div>
+                    <!-- Actions -->
+                    <div class="flex justify-between items-center text-xs font-medium text-gray-500">
+                        <label
+                            class="flex items-center space-x-2 cursor-pointer hover:text-spiderDark transition-colors">
+                            <input type="checkbox"
+                                class="form-checkbox rounded border-gray-300 text-spiderRed focus:ring-spiderRed">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="hover:text-spiderRed transition-colors">Forgot Password?</a>
+                    </div>
+                    <!-- Login Button -->
+                    <button type="button" id="login-btn"
+                        class="w-full relative overflow-hidden group bg-spiderDark text-white font-bold py-4 rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl">
+                        <span class="relative z-10">LOG IN</span>
+                        <div
+                            class="absolute inset-0 h-full w-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-shine">
+                        </div>
+                    </button>
+                </form>
+
+                <!-- Spider Web Decorations -->
+                <div class="spider-web" style="top: 10%; left: 5%; animation-delay: 0s;">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M50,50 L50,10 M50,50 L80,20 M50,50 L90,50 M50,50 L80,80 M50,50 L50,90 M50,50 L20,80 M50,50 L10,50 M50,50 L20,20"
+                            stroke="#fff" stroke-width="0.5" fill="none" />
+                        <circle cx="50" cy="10" r="15" stroke="#fff" stroke-width="0.5" fill="none" />
+                        <circle cx="50" cy="30" r="10" stroke="#fff" stroke-width="0.5" fill="none" />
+                    </svg>
+                </div>
+                <div class="spider-web" style="top: 60%; right: 8%; animation-delay: 2s;">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M50,50 L50,10 M50,50 L80,20 M50,50 L90,50 M50,50 L80,80 M50,50 L50,90 M50,50 L20,80 M50,50 L10,50 M50,50 L20,20"
+                            stroke="#fff" stroke-width="0.5" fill="none" />
+                        <circle cx="50" cy="20" r="12" stroke="#fff" stroke-width="0.5" fill="none" />
+                    </svg>
+                </div>
+                <div class="spider-web" style="bottom: 15%; left: 10%; animation-delay: 4s; width: 80px; height: 80px;">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50,50 L50,10 M50,50 L80,20 M50,50 L90,50 M50,50 L80,80" stroke="#fff"
+                            stroke-width="0.5" fill="none" />
+                        <circle cx="50" cy="25" r="8" stroke="#fff" stroke-width="0.5" fill="none" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: 3D Logo -->
+        <div class="hidden lg:flex w-1/2 h-[600px] relative justify-center items-center">
+            <div id="spider-logo-container"
+                class="relative w-full h-full opacity-100 transition-transform duration-100 ease-out will-change-transform">
+                <model-viewer src="spider-logo.glb" alt="3D Spider-Man Logo" auto-rotate rotation-per-second="30deg"
+                    camera-controls disable-zoom disable-pan shadow-intensity="1" environment-image="neutral"
+                    exposure="1" class="w-full h-full"
+                    style="background-color: transparent; --poster-color: transparent;">
+                </model-viewer>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
